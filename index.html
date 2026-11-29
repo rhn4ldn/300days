@@ -220,6 +220,26 @@
     <button id="back-to-top" type="button" class="back-to-top hidden" aria-label="Kembali ke atas">↑</button>
   </section>
 
+  <!-- 300 Days Love Letter Dialog -->
+  <dialog id="love-letter-dialog" class="love-letter-dialog" closedby="any" aria-labelledby="love-letter-heading">
+    <div class="love-letter-stage">
+
+      <article class="love-letter__paper">
+        <button type="button" id="love-letter-close" class="love-letter__close" aria-label="Tutup surat">✕</button>
+        <div class="love-letter__scroll">
+          <header class="love-letter__header">
+            <h1 id="love-letter-heading" class="love-letter__heading"></h1>
+          </header>
+          <div id="love-letter-body" class="love-letter__body"></div>
+          <footer class="love-letter__footer">
+            <p id="love-letter-closing" class="love-letter__closing"></p>
+            <p id="love-letter-signature" class="love-letter__signature"></p>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
   <!-- Memory Modal -->
   <div id="memory-modal" class="modal" aria-hidden="true">
     <div class="modal__box paper-texture">

@@ -23,6 +23,27 @@ export const CONFIG = {
     title: "Love", // GANTI: judul lagu
   },
 
+  // --- Surat 300 Hari (Popup setelah login) ---
+  loveLetter: {
+    heading: "Happy 300 Days, Ria! ♡",
+    paragraphs: [
+      { text: "hiii, riaaa." },
+      { text: "nggak kerasa ya, udah 300 hari aja. 300 hari mungkin kedengarannya biasa aja buat orang lain, tapi buat aku, ada banyak hal kecil yang ternyata jadi bagian menyenangkan dari hari-hari ini." },
+      { text: "mulai dari obrolan random yang kadang nggak jelas arahnya, saling ledek, ketawa gara-gara hal sepele, sampai sesi main yang kadang menangnya bikin senang dan kalahnya malah bikin pengen uninstall game wkwkwk." },
+      { text: "jujur, aku suka hal-hal sederhana kayak gitu. nggak harus selalu ada sesuatu yang spesial buat bikin hari terasa menyenangkan. kadang cukup ada kamu, ngobrol sebentar, cerita hal random, atau sekadar saling nanya lagi ngapain aja udah lebih dari cukup." },
+      { text: "makasih ya, udah jadi bagian dari 300 hari ini. makasih buat semua cerita, waktu, perhatian, dan hal-hal kecil yang mungkin kamu sendiri nggak sadar kalau itu berarti buat aku." },
+      { text: "aku juga nggak mau sok bilang kalau semuanya bakal selalu berjalan mulus. pasti ada hari ketika kita sibuk, capek, nggak punya banyak waktu, atau bahkan nggak tahu mau ngobrolin apa. tapi aku harap, sesibuk apa pun nanti, kita tetap bisa saling menyempatkan waktu." },
+      { text: "dan satu lagi, jangan terlalu sering capek sendiri ya, ria. kalau ada yang bikin kamu pusing, jangan semuanya dipendem. kamu nggak harus selalu bisa menghadapi semuanya sendirian." },
+      { text: "aku mungkin nggak selalu punya kata-kata yang bagus buat disampaikan, kadang malah lebih sering ngomong ngawur atau ngejokes nggak jelas. tapi di balik itu, aku beneran senang bisa kenal dan punya kamu di hari-hariku." },
+      { text: "semoga setelah 300 hari ini masih ada banyak cerita lain yang bisa kita kumpulin. lebih banyak ketawa, lebih banyak momen random, lebih banyak kemenangan, dan tentunya lebih banyak hari yang bisa kita lewati bareng." },
+      { text: "happy 300 days, ria.", strong: true },
+      { text: "thank you for being here, for being you, and for making these little moments worth remembering." },
+      { text: "let's make more memories together, okay?" },
+    ],
+    closing: "with lots of love,",
+    signature: "your favorite person ♡",
+  },
+
   // --- Kapsul waktu ---
   timeCapsule: {
     openDate: "2027-03-11", // GANTI: tanggal kapsul boleh dibuka
@@ -87,10 +108,9 @@ export const CONFIG = {
 
   // --- Kupon (Daily Gacha) ---
   coupons: [
-    { id: "c4", title: "Bekal Spesial Buat Berdua", desc: "Bawa bekal dari rumah terus tukeran lauk dan makan bareng di sekolah atau taman." },
     { id: "c5", title: "Berburu Mie Ayam Baru", desc: "Cari warung mie ayam baru yang belum pernah kita coba, lalu kasih rating jujur berdua." },
-    { id: "c6", title: "Jajan Sore Sepulang Sekolah", desc: "Beli jajanan favorit (cilok, batagor, atau es teh) buat dimakan bareng sambil santai." },
-    { id: "c7", title: "Pulang Jalan Kaki Bareng", desc: "Pulang sekolah bareng tanpa buru-buru, ngobrol ngalor-ngidul sepanjang jalan." },
+    { id: "c6", title: "Jajan Sore Sepulang Sekolah", desc: "Beli jajanan favorit (cireng, tulgapit, atau es teh) buat dimakan bareng sambil santai." },
+    { id: "c7", title: "Pulang Bareng 1 motor", desc: "Pulang sekolah bareng tanpa buru-buru, ngobrol ngalor-ngidul sepanjang jalan." },
     { id: "c8", title: "Belajar & Ngerjain PR Bareng", desc: "Ngerjain tugas atau belajar bareng biar nggak kerasa berat, bonus sesi curhat." },
     { id: "c9", title: "Sharing Earphone & Playlist", desc: "Dengerin playlist favorit masing-masing sambil sharing satu pasang earphone." },
     { id: "c10", title: "Voice Note Pengantar Tidur", desc: "Kirim voice note cerita random atau ucapan manis sebelum tidur malam." },
@@ -110,7 +130,7 @@ export const CONFIG = {
     { id: "c24", title: "Cetak 1 Foto Kenangan", desc: "Pilih satu foto favorit kita buat dicetak atau disimpan jadi kenangan fisik di dompet." },
     { id: "c25", title: "Santai Bareng di Perpus / Taman", desc: "Habisin waktu tenang berdua di taman atau perpustakaan sambil baca atau gambar bareng." },
     { id: "c26", title: "Pinjam Hoodie / Jaket Seharian", desc: "Bebas pinjam hoodie atau jaket favorit pasangan buat dipakai seharian penuh." },
-    { id: "c27", title: "Morning Boost Super Panjang", desc: "Pesan semangat panjang pas pagi hari sebelum berangkat sekolah atau sebelum ujian." },
+    { id: "c27", title: "Morning Boost Super Panjang", desc: "Pesan semangat panjang pas pagi hari sebelum berangkat sekolah" },
     { id: "c28", title: "Es Krim Berdua Pas Panas", desc: "Beli es krim atau minuman dingin buat dinikmati bareng pas cuaca lagi terik." },
     { id: "c29", title: "Ngobrolin Mimpi Setelah Lulus", desc: "Sesi ngobrol santai bahas kenangan masa kecil dan rencana impian setelah lulus SMA nanti." },
     { id: "c30", title: "Kejutan Kecil Penuh Niat", desc: "Satu kejutan manis yang nggak harus mahal—bisa jajan favorit, origami, atau catatan lucu." },
