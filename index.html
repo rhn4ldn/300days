@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A Little Book of Us — 300 Days</title>
+  <meta name="description" content="300 Days — Vintage Pink Scrapbook anniversary website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <section id="screen-login" class="screen screen--active">
+    <div class="login-card paper-texture">
+      <div class="login-card__envelope" aria-hidden="true">
+        <svg class="icon icon--xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          <path d="M12 13.5c.8-1 2.2-1 2.8-.2.6.8.3 2-.8 2.9-.7.6-1.5 1.1-2 1.4-.5-.3-1.3-.8-2-1.4-1.1-.9-1.4-2.1-.8-2.9.6-.8 2-.8 2.8.2Z" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <h1 class="login-card__title">A Little Book of Us</h1>
+      <p class="login-card__subtitle">Merayakan 300 hari penuh cerita kita berdua</p>
+
+      <form id="login-form" class="login-form">
+        <label for="login-input">Tanggal jadian (YYYY-MM-DD) atau passcode</label>
+        <input id="login-input" name="login-input" type="text" autocomplete="off" placeholder="2026-02-03 atau passcode" required />
+        <p id="login-error" class="login-error" role="alert"></p>
+        <button type="submit" class="btn btn--primary">Open Our Memories</button>
+      </form>
+    </div>
+    <div class="decor decor--hearts" aria-hidden="true"></div>
+  </section>
+
+  <!-- ===================== MAIN APP ===================== -->
+  <section id="screen-main" class="screen">
+    <header class="app-header">
+      <span class="app-header__title">A Little Book of Us</span>
+      <button id="logout-btn" type="button" class="btn btn--ghost">Logout</button>
+    </header>
+
+    <!-- BGM Mini Player -->
+    <div class="bgm-player">
+      <audio id="bgm-audio" preload="metadata" loop></audio>
+      <div class="bgm-player__row">
+        <button id="bgm-play" type="button" class="bgm-player__btn" aria-label="Play music">
+          <svg class="icon icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+          <svg class="icon icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1" /><rect x="14" y="4" width="4" height="16" rx="1" /></svg>
+        </button>
+        <div class="bgm-player__info">
+          <span class="bgm-player__icon" aria-hidden="true">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></svg>
+          </span>
+          <span id="bgm-title" class="bgm-player__title">Our Song</span>
+          <div id="bgm-eq" class="equalizer" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <span id="bgm-time" class="bgm-player__time">0:00 / 0:00</span>
+        <div class="bgm-player__vol-wrap">
+          <svg class="icon icon--sm bgm-player__vol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" /><path d="M15.54 8.46a5 5 0 0 1 0 7.07" /></svg>
+          <input id="bgm-volume" type="range" min="0" max="1" step="0.05" value="0.7" class="bgm-player__volume" aria-label="Volume" />
+        </div>
+      </div>
+      <div class="bgm-player__timeline">
+        <input id="bgm-progress" type="range" min="0" max="100" step="0.1" value="0" class="bgm-player__progress" aria-label="Posisi lagu" />
+      </div>
+    </div>
+
+    <main class="app-content">
+
+      <!-- HOME -->
+      <section id="tab-home" class="tab-section tab-section--active">
+        <div class="hero paper-texture">
+          <p class="hero__greeting">Untuk kamu,</p>
+          <h1 class="hero__title">Happy <span>300</span> Days</h1>
+          <p class="hero__partner" id="hero-partner-name"></p>
+          <p class="hero__date">Sejak <span id="hero-anniversary-date"></span></p>
+          <div class="stamp" aria-hidden="true">300 DAYS<br/>OF US</div>
+        </div>
+
+        <div class="counter-box">
+          <p id="counter-message" class="counter-message"></p>
+          <div class="counter-grid">
+            <div class="counter-item"><span id="counter-days">0</span><small>Hari</small></div>
+            <div class="counter-item"><span id="counter-hours">00</span><small>Jam</small></div>
+            <div class="counter-item"><span id="counter-minutes">00</span><small>Menit</small></div>
+            <div class="counter-item"><span id="counter-seconds">00</span><small>Detik</small></div>
+          </div>
+        </div>
+
+        <p class="home-message">Setiap hari bersamamu selalu jadi bagian yang paling aku tunggu. Sudah 300 hari kita jalan bareng, dan rasanya masih banyak hal seru yang pengin aku lewati sama kamu.</p>
+
+        <div class="home-section">
+          <h2>Sekilas Kenangan</h2>
+          <div id="home-memory-preview" class="home-memory-preview"></div>
+          <button id="home-go-timeline" type="button" class="btn btn--secondary">Lihat Timeline Lengkap</button>
+        </div>
+
+        <div class="home-section coupon-status-box" id="home-go-gacha">
+          <p id="home-coupon-status"></p>
+        </div>
+
+        <div class="decor decor--doodles" aria-hidden="true"></div>
+      </section>
+
+      <!-- TIMELINE -->
+      <section id="tab-timeline" class="tab-section">
+        <h2 class="section-title">Our Timeline</h2>
+        <div id="timeline-list" class="timeline-list"></div>
+      </section>
+
+      <!-- PUZZLE -->
+      <section id="tab-puzzle" class="tab-section">
+        <h2 class="section-title">Puzzle Time</h2>
+        <p class="section-subtitle">Rapihin lagi potongan foto kita ini jadi satu kenangan utuh.</p>
+        <p id="puzzle-progress" class="puzzle-progress">0 / 9 benar</p>
+        <div id="puzzle-board" class="puzzle-board"></div>
+        <button id="puzzle-restart" type="button" class="btn btn--secondary">Mulai Ulang</button>
+
+        <div id="puzzle-win" class="puzzle-win">
+          <div class="puzzle-win__card paper-texture">
+            <p class="puzzle-win__message">Akhirnya utuh lagi. Makasih sudah nyusun kenangan kita pelan-pelan.</p>
+            <button id="puzzle-play-again" type="button" class="btn btn--primary">Main Lagi</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIME CAPSULE -->
+      <section id="tab-capsule" class="tab-section">
+        <h2 class="section-title">Time Capsule</h2>
+        <div id="capsule-envelope" class="envelope paper-texture">
+          <div class="envelope__seal" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" /></svg>
+          </div>
+          <p class="envelope__title">A Letter From Our Past</p>
+          <div class="counter-grid counter-grid--small">
+            <div class="counter-item"><span id="capsule-days">0</span><small>Hari</small></div>
+            <div class="counter-item"><span id="capsule-hours">00</span><small>Jam</small></div>
+            <div class="counter-item"><span id="capsule-minutes">00</span><small>Menit</small></div>
+            <div class="counter-item"><span id="capsule-seconds">00</span><small>Detik</small></div>
+          </div>
+          <p id="capsule-locked-msg" class="capsule-locked-msg"></p>
+          <button id="capsule-open-btn" type="button" class="btn btn--primary" disabled>Open My Letter</button>
+        </div>
+        <div id="capsule-letter" class="letter paper-texture"></div>
+      </section>
+
+      <!-- DAILY GACHA -->
+      <section id="tab-gacha" class="tab-section">
+        <h2 class="section-title">Daily Gacha</h2>
+        <p class="section-subtitle">Ambil satu kupon random setiap hari—siapa tahu hari ini waktunya mie ayam bareng.</p>
+        <div class="gacha-machine" aria-hidden="true">
+          <svg class="icon icon--2xl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="8" width="18" height="4" rx="1" />
+            <path d="M12 8v13" />
+            <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+            <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" />
+          </svg>
+        </div>
+        <button id="gacha-spin-btn" type="button" class="btn btn--primary gacha-spin-btn">Spin Today's Coupon</button>
+        <p id="gacha-status" class="gacha-status"></p>
+
+        <div id="gacha-result" class="gacha-result paper-texture">
+          <p class="gacha-result__label">Kupon kamu:</p>
+          <h3 data-coupon-title></h3>
+          <p data-coupon-desc></p>
+        </div>
+      </section>
+
+      <!-- COUPON WALLET -->
+      <section id="tab-wallet" class="tab-section">
+        <h2 class="section-title">My Coupon Wallet</h2>
+        <div class="wallet-stats">
+          <div><span id="wallet-total">0</span><small>Total</small></div>
+          <div><span id="wallet-available">0</span><small>Available</small></div>
+          <div><span id="wallet-used">0</span><small>Used</small></div>
+        </div>
+        <div id="wallet-empty" class="empty-state hidden">
+          <p>Dompet kuponmu masih kosong. Coba putar Daily Gacha dulu buat dapetin kupon pertamamu.</p>
+          <button type="button" class="btn btn--secondary" data-tab-target="gacha">Ke Daily Gacha</button>
+        </div>
+        <div id="wallet-list" class="wallet-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Bookmark Navigation -->
+    <nav class="bottom-nav" role="tablist" aria-label="Navigasi scrapbook">
+      <button class="nav-btn nav-btn--active" data-tab-target="home" role="tab" aria-selected="true">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9 22 9 12 15 12 15 22" /></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab-target="timeline" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg>
+        <span>Timeline</span>
+      </button>
+      <button class="nav-btn" data-tab-target="puzzle" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 2c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z" /></svg>
+        <span>Puzzle</span>
+      </button>
+      <button class="nav-btn" data-tab-target="capsule" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+        <span>Capsule</span>
+      </button>
+      <button class="nav-btn" data-tab-target="gacha" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></svg>
+        <span>Gacha</span>
+      </button>
+      <button class="nav-btn" data-tab-target="wallet" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></svg>
+        <span>Wallet</span>
+      </button>
+    </nav>
+
+    <button id="back-to-top" type="button" class="back-to-top hidden" aria-label="Kembali ke atas">↑</button>
+  </section>
+
+  <!-- Memory Modal -->
+  <div id="memory-modal" class="modal" aria-hidden="true">
+    <div class="modal__box paper-texture">
+      <button type="button" class="modal__close" data-modal-close aria-label="Tutup">✕</button>
+      <div id="modal-memory-photo" class="modal__photo" data-placeholder></div>
+      <h3 id="modal-memory-title"></h3>
+      <p id="modal-memory-date" class="modal__date"></p>
+      <p id="modal-memory-story"></p>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
